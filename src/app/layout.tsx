@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <head>
-        <link rel="preload" href={siteConfig.emblem} as="image" />
+        <link rel="preload" href={siteConfig.wordmark} as="image" />
         <script dangerouslySetInnerHTML={{ __html: brandIntroBootstrap }} />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>

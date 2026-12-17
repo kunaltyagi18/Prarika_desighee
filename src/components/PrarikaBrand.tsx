@@ -8,21 +8,35 @@ const brandName = `${siteConfig.brand} Desi Ghee`;
 
 function BrandLockup({ eager = false }: { eager?: boolean }) {
   return (
-    <>
-      <Image className="brand-icon" data-brand-piece="emblem" src={siteConfig.emblem}
-        alt="" width={352} height={352} loading={eager ? "eager" : "lazy"} unoptimized />
-      <span className="brand-type">
-        <strong data-brand-piece="name">{siteConfig.brand}</strong>
-        <small data-brand-piece="descriptor">{siteConfig.descriptor}</small>
-      </span>
-    </>
+    <span className="brand-wordmark" data-brand-piece="wordmark">
+      <Image className="brand-emblem" src={siteConfig.wordmark} alt="" width={900} height={300}
+        loading={eager ? "eager" : "lazy"} unoptimized />
+      <Image className="brand-lettering" src={siteConfig.wordmark} alt="" width={900} height={300}
+        loading={eager ? "eager" : "lazy"} unoptimized />
+    </span>
   );
 }
 
 export function Brand({ navbar = false }: { navbar?: boolean }) {
+  if (navbar) {
+    return (
+      <a className="brand navbar-brand" id={navbarBrandId} href="#home" aria-label={`${brandName} home`}>
+        <span className="navbar-brand-lockup" data-brand-piece="wordmark">
+          <span className="navbar-brand-crest" aria-hidden="true">
+            <Image src="/brand/prarika-emblem.webp" alt="" width={352} height={352} loading="eager" unoptimized />
+          </span>
+          <span className="brand-wordmark navbar-brand-type">
+            <Image className="brand-lettering" src={siteConfig.wordmark} alt="" width={900} height={300}
+              loading="eager" unoptimized />
+          </span>
+        </span>
+      </a>
+    );
+  }
+
   return (
-    <a className="brand" id={navbar ? navbarBrandId : undefined} href="#home" aria-label={`${brandName} home`}>
-      <BrandLockup eager={navbar} />
+    <a className="brand" href="#home" aria-label={`${brandName} home`}>
+      <BrandLockup />
     </a>
   );
 }

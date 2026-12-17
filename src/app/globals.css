@@ -138,33 +138,66 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .site-header, .hero, .site-footer { background: var(--forest); color: var(--paper); }
 .site-header { position: relative; z-index: 4; border-bottom: 1px solid #fff2dc24; }
 .header-inner { min-height: 85px; display: flex; align-items: center; justify-content: space-between; gap: clamp(14px, 2.2vw, 30px); }
-.brand { display: inline-flex; align-items: center; gap: 11px; width: fit-content; flex: none; }
-.brand-icon { display: block; flex: none; width: 58px; height: 58px; object-fit: contain; }
-.brand-type { display: grid; align-content: center; justify-items: start; gap: 3px; }
-.brand-type strong { font: 400 2.35rem/.83 var(--display); letter-spacing: -.02em; }
-.brand-type small { font-size: .566rem; font-weight: 750; letter-spacing: .19em; color: var(--gold-light); }
+.brand { display: inline-flex; align-items: center; width: fit-content; flex: none; mix-blend-mode: lighten; }
+.brand-wordmark {
+  --wordmark-width: 172px;
+  position: relative;
+  display: block;
+  width: calc(var(--wordmark-width) * 1.028);
+  height: calc(var(--wordmark-width) / 4);
+  overflow: hidden;
+}
+.brand-wordmark img { position: absolute; top: -22%; width: calc(var(--wordmark-width) * 1.22); max-width: none; height: auto; }
+/* The supplied artwork has a clear divide between the emblem and lettering at 27.5%. */
+.brand-emblem { left: calc(var(--wordmark-width) * -.11); clip-path: inset(0 72.5% 0 0); }
+.brand-lettering { left: calc(var(--wordmark-width) * -.082); clip-path: inset(0 0 0 27.5%); }
+.footer-brand .brand-emblem { transform: translateX(2px) scale(1.11); transform-origin: 18% 50%; }
+
+.navbar-brand { mix-blend-mode: normal; }
+.navbar-brand-lockup {
+  --crest-size: 82px;
+  --crest-slot: 57px;
+  --crest-drop: 14px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.navbar-brand-crest {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--crest-size);
+  height: var(--crest-size);
+  margin-block: calc((var(--crest-slot) - var(--crest-size)) / 2);
+  transform: translateY(var(--crest-drop));
+  flex: none;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: #14251b;
+  box-shadow: 0 0 0 1px #e4c27e24;
+}
+.navbar-brand-crest::before {
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  background: repeating-conic-gradient(from 0deg, #e4c27e9c 0deg 2deg, transparent 2deg 15deg);
+  mask-image: radial-gradient(circle, transparent 59%, #000 60% 68%, transparent 70%);
+  content: "";
+}
+.navbar-brand-crest img { width: 82%; height: auto; }
+.navbar-brand-type { margin-inline-start: calc(var(--wordmark-width) * -.245); mix-blend-mode: lighten; }
 
 .brand-intro { display: none; position: fixed; inset: 0; z-index: 100; place-items: center; color: var(--paper); }
 html[data-prarika-intro] .brand-intro { display: grid; }
 html[data-prarika-intro] #prarika-navbar-brand { visibility: hidden; }
+html[data-prarika-intro="handoff"] #prarika-navbar-brand { visibility: visible; }
 .brand-intro-backdrop { position: absolute; inset: 0; background: radial-gradient(ellipse at center, #223526, var(--forest-deep) 70%); }
 .brand-intro-lockup {
   position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 10px;
-  animation: brand-intro-appear .58s var(--ease-out) both;
+  animation: brand-intro-appear .62s var(--ease-out) both;
 }
-.brand-intro-lockup [data-brand-piece] { transform-origin: top left; }
-.brand-intro-lockup .brand-icon {
-  width: clamp(110px, 23vmin, 166px);
-  height: auto;
-  aspect-ratio: 1;
-  filter: drop-shadow(0 0 14px #e4c27e27);
-}
-.brand-intro-lockup .brand-type { justify-items: center; gap: 11px; }
-.brand-intro-lockup .brand-type strong { font-size: clamp(3.65rem, 11vmin, 5.3rem); }
-.brand-intro-lockup .brand-type small { font-size: .72rem; letter-spacing: .25em; }
+.brand-intro-lockup .brand-wordmark { --wordmark-width: clamp(220px, 66vw, 385px); transform-origin: top left; }
 @keyframes brand-intro-appear {
   from { opacity: 0; transform: scale(.965); }
   to { opacity: 1; transform: scale(1); }
@@ -275,7 +308,7 @@ html[data-prarika-intro] #prarika-navbar-brand { visibility: hidden; }
   border-bottom-color: #f1e4c43b;
 }
 
-.hero .header-inner { min-height: 77px; }
+.hero .header-inner { min-height: 77px; padding-block: 8px; }
 .hero .header-order { background: #12221b75; border-color: #f5e1ab73; color: var(--paper); box-shadow: none; }
 .hero .header-order:hover { background: var(--gold-light); color: var(--forest-deep); }
 .hero .main-nav > a:not(.button) { font-size: .75rem; letter-spacing: .02em; }
@@ -570,7 +603,7 @@ html[data-prarika-intro] #prarika-navbar-brand { visibility: hidden; }
   .header-order { margin-left: auto; }
   .menu-toggle { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 50%; border: 1px solid #f5e1ab73; background: #17281f9e; color: var(--gold-light); flex: none; }
   .main-nav { display: none; }
-  .main-nav.is-open { position: absolute; inset: 100% 0 auto; display: grid; align-items: start; gap: 0; max-height: calc(100dvh - 72px); overflow: auto; padding: 10px var(--gutter) 16px; background: var(--forest-deep); border-top: 1px solid #fff2dc29; box-shadow: 0 10px 20px #183c2b30; animation: enter-up .22s both; }
+  .main-nav.is-open { position: absolute; inset: 100% 0 auto; display: grid; align-items: start; gap: 0; max-height: calc(100dvh - 72px); overflow: auto; padding: 18px var(--gutter) 16px; background: var(--forest-deep); border-top: 1px solid #fff2dc29; box-shadow: 0 10px 20px #183c2b30; animation: enter-up .22s both; }
   .main-nav > a:not(.button) { border-bottom: 1px solid #fff2dc24; }
   .main-nav > a:last-of-type:not(.button) { border-bottom: 0; }
 }
@@ -606,8 +639,8 @@ html[data-prarika-intro] #prarika-navbar-brand { visibility: hidden; }
 @media (max-width: 560px) {
   .header-order { display: none; }
   .main-nav.is-open .mobile-order { display: inline-flex; margin-top: 8px; }
-  .brand-icon { width: 44px; height: 44px; }
-  .brand-type strong { font-size: 1.8rem; }
+  .brand-wordmark { --wordmark-width: 142px; }
+  .navbar-brand-lockup { --crest-size: 64px; --crest-slot: 46px; --crest-drop: 10px; }
   .hero-inner { padding-top: max(275px, 45svh); }
   .hero-visual { --crop-x: .80; bottom: 46%; }
   .hero-jar { left: 57%; width: 27%; }

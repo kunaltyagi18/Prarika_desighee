@@ -2,8 +2,7 @@ const brand = "Prarika";
 
 export const siteConfig = {
   brand,
-  descriptor: "DESI GHEE",
-  emblem: "/brand/prarika-emblem.webp",
+  wordmark: "/brand/prarika-wordmark.webp",
   businessPhone: "9717860620",
   contactNumbers: [
     { label: "Main orders line", phone: "9717860620" },

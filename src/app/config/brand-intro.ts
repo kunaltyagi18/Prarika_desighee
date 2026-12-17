@@ -16,8 +16,8 @@ export const brandIntroBootstrap = `
     return;
   }
 
-  const hold = 900;
-  const flight = 820;
+  const hold = 960;
+  const flight = 900;
   const animations = [];
   let timer;
   let frame;
@@ -52,11 +52,22 @@ export const brandIntroBootstrap = `
           const to = target.getBoundingClientRect();
           if (!from.width || !from.height || !to.width || !to.height) continue;
 
-          const translate = "translate3d(" + (to.left - from.left) + "px," + (to.top - from.top) + "px,0)";
-          const scale = "scale(" + (to.width / from.width) + "," + (to.height / from.height) + ")";
-          animations.push(source.animate([{ transform: "none" }, { transform: translate + " " + scale }], timing));
+          const scale = Math.min(to.width / from.width, to.height / from.height);
+          const x = to.left - from.left + (to.width - from.width * scale) / 2;
+          const y = to.top - from.top + (to.height - from.height * scale) / 2;
+          const transform = "translate3d(" + x + "px," + y + "px,0) scale(" + scale + ")";
+          animations.push(source.animate([
+            { transform: "none", opacity: 1 },
+            { transform, opacity: 0 },
+          ], timing));
         }
 
+        animations.push(navbar.animate([
+          { opacity: 0, offset: 0 },
+          { opacity: 0, offset: .73 },
+          { opacity: 1, offset: 1 },
+        ], { duration: flight, fill: "forwards" }));
+        root.setAttribute(attribute, "handoff");
         const reveal = overlay.querySelector(".brand-intro-backdrop").animate([{ opacity: 1 }, { opacity: 0 }], timing);
         reveal.addEventListener("finish", finish, { once: true });
         animations.push(reveal);
@@ -64,7 +75,7 @@ export const brandIntroBootstrap = `
     });
   }
 
-  const fallback = setTimeout(finish, 2250);
+  const fallback = setTimeout(finish, hold + flight + 520);
   root.setAttribute(attribute, "");
   observer = new MutationObserver(start);
   observer.observe(root, { childList: true, subtree: true });
