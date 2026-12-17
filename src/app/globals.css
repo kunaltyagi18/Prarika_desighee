@@ -151,16 +151,17 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* The supplied artwork has a clear divide between the emblem and lettering at 27.5%. */
 .brand-emblem { left: calc(var(--wordmark-width) * -.11); clip-path: inset(0 72.5% 0 0); }
 .brand-lettering { left: calc(var(--wordmark-width) * -.082); clip-path: inset(0 0 0 27.5%); }
-.footer-brand .brand-emblem { transform: translateX(2px) scale(1.11); transform-origin: 18% 50%; }
+.brand-wordmark-text { margin-inline-start: calc(var(--wordmark-width) * -.245); mix-blend-mode: lighten; }
+.footer-brand-symbol { width: clamp(66px, 8vw, 82px); height: auto; flex: none; }
 
 .navbar-brand { mix-blend-mode: normal; }
 .navbar-brand-lockup {
-  --crest-size: 82px;
+  --crest-size: 88px;
   --crest-slot: 57px;
   --crest-drop: 14px;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 16px;
 }
 .navbar-brand-crest {
   position: relative;
@@ -177,16 +178,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   background: #14251b;
   box-shadow: 0 0 0 1px #e4c27e24;
 }
-.navbar-brand-crest::before {
-  position: absolute;
-  inset: 4px;
-  border-radius: inherit;
-  background: repeating-conic-gradient(from 0deg, #e4c27e9c 0deg 2deg, transparent 2deg 15deg);
-  mask-image: radial-gradient(circle, transparent 59%, #000 60% 68%, transparent 70%);
-  content: "";
-}
-.navbar-brand-crest img { width: 82%; height: auto; }
-.navbar-brand-type { margin-inline-start: calc(var(--wordmark-width) * -.245); mix-blend-mode: lighten; }
+.navbar-brand-crest img { width: 86%; height: auto; }
 
 .brand-intro { display: none; position: fixed; inset: 0; z-index: 100; place-items: center; color: var(--paper); }
 html[data-prarika-intro] .brand-intro { display: grid; }
@@ -640,7 +632,7 @@ html[data-prarika-intro="handoff"] #prarika-navbar-brand { visibility: visible; 
   .header-order { display: none; }
   .main-nav.is-open .mobile-order { display: inline-flex; margin-top: 8px; }
   .brand-wordmark { --wordmark-width: 142px; }
-  .navbar-brand-lockup { --crest-size: 64px; --crest-slot: 46px; --crest-drop: 10px; }
+  .navbar-brand-lockup { --crest-size: 68px; --crest-slot: 46px; --crest-drop: 10px; gap: 14px; }
   .hero-inner { padding-top: max(275px, 45svh); }
   .hero-visual { --crop-x: .80; bottom: 46%; }
   .hero-jar { left: 57%; width: 27%; }
