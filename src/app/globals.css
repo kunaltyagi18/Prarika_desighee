@@ -595,20 +595,54 @@ html[data-prarika-intro="handoff"] #prarika-navbar-brand { visibility: visible; 
   .header-order { margin-left: auto; }
   .menu-toggle { display: grid; place-items: center; width: 45px; height: 45px; border-radius: 50%; border: 1px solid #f5e1ab73; background: #17281f9e; color: var(--gold-light); flex: none; }
   .main-nav { display: none; }
-  .main-nav.is-open { position: absolute; inset: 100% 0 auto; display: grid; align-items: start; gap: 0; max-height: calc(100dvh - 72px); overflow: auto; padding: 18px var(--gutter) 16px; background: var(--forest-deep); border-top: 1px solid #fff2dc29; box-shadow: 0 10px 20px #183c2b30; animation: enter-up .22s both; }
-  .main-nav > a:not(.button) { border-bottom: 1px solid #fff2dc24; }
-  .main-nav > a:last-of-type:not(.button) { border-bottom: 0; }
+  .main-nav.is-open {
+    position: absolute;
+    inset: calc(100% + 12px) var(--gutter) auto auto;
+    display: grid;
+    gap: 2px;
+    width: min(calc(100% - 2 * var(--gutter)), 360px);
+    max-height: calc(100dvh - 102px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 9px;
+    color: var(--forest-deep);
+    background: var(--surface);
+    border: 1px solid #d9c49b;
+    border-radius: 14px;
+    box-shadow: 0 12px 36px #0d190f50;
+    animation: enter-up .22s both;
+  }
+  .hero .main-nav > a:not(.button) {
+    display: flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 8px 13px;
+    color: var(--forest-deep);
+    border-radius: 8px;
+    font-size: .875rem;
+  }
+  .hero .main-nav > a:first-child, .hero .main-nav > a:hover { background: var(--tint); }
 }
 
 @media (max-width: 780px) {
   .split { grid-template-columns: minmax(0, 1fr); }
-  .hero { --hero-hold: clamp(235px, 43svh, 370px); }
-  .hero-scene { min-height: max(620px, 100svh); }
-  .hero-visual { --crop-x: .76; bottom: 25%; }
-  .hero-plane > img:first-child { mask-image: linear-gradient(#000 83%, transparent); }
-  .hero-spoon { left: 55%; bottom: 5.5%; width: 15%; }
-  .hero-scene::after { background: linear-gradient(0deg, #111d16 10%, #111d16ee 20%, #111c16b5 35%, #111c1629 60%, #1019142e); }
-  .hero-inner { padding-top: max(300px, 47svh); padding-bottom: 21px; }
+  .hero {
+    --hero-hold: clamp(205px, 35svh, 305px);
+    --hero-product-space: clamp(167px, calc(36svh - 53px), 272px);
+  }
+  .hero-scene { min-height: 0; align-items: flex-start; }
+  .hero-visual { --crop-x: .78; }
+  .hero-plane { --viewport-left: calc((var(--plane-width) - 100cqw) * var(--crop-x)); }
+  .hero-jar { left: calc(var(--viewport-left) + 35cqw); bottom: 8%; width: min(58cqw, 320px); }
+  .hero-spoon { left: calc(var(--viewport-left) + 13cqw); bottom: 7%; width: min(40cqw, 214px); }
+  .hero-contact-shadow { left: calc(var(--viewport-left) + 42cqw); bottom: 8%; width: min(42cqw, 245px); }
+  .hero-scene::after {
+    background:
+      linear-gradient(90deg, #101c14a8, #101c1440 88%),
+      linear-gradient(180deg, #101b1480 12%, #101b1466 51%, transparent 75%, #101914a6);
+  }
+  .hero-inner { padding-top: clamp(108px, 15svh, 135px); padding-bottom: 18px; }
+  .hero-footer { margin-top: var(--hero-product-space); }
   .prarika .hero h1 { font-size: clamp(49px, 11.6vw, 82px); }
   .section-heading-split { grid-template-columns: minmax(0, 1fr); }
   .prarika .section-heading-split .section-description { margin: 12px 0 0; }
@@ -630,17 +664,13 @@ html[data-prarika-intro="handoff"] #prarika-navbar-brand { visibility: visible; 
 
 @media (max-width: 560px) {
   .header-order { display: none; }
-  .main-nav.is-open .mobile-order { display: inline-flex; margin-top: 8px; }
+  .main-nav.is-open .mobile-order { display: inline-flex; width: 100%; margin-top: 6px; border-radius: 8px; }
   .brand-wordmark { --wordmark-width: 142px; }
   .navbar-brand-lockup { --crest-size: 68px; --crest-slot: 46px; --crest-drop: 10px; gap: 14px; }
-  .hero-inner { padding-top: max(275px, 45svh); }
-  .hero-visual { --crop-x: .80; bottom: 46%; }
-  .hero-jar { left: 57%; width: 27%; }
-  .hero-spoon { left: 62%; bottom: 5.5%; width: 16%; }
   .hero .header-inner { min-height: 66px; }
   .hero-actions { margin-top: 17px; gap: 7px 16px; }
   .hero-actions .button { padding-inline: 13px; }
-  .hero-footer { margin-top: 15px; padding-inline-end: 56px; }
+  .hero-footer { padding-inline-end: 56px; }
   .hero-scroll-link { font-size: .73rem; gap: 7px; }
   .hero-scroll-link span { width: 34px; height: 34px; }
   .hero-price { flex: none; font-size: .75rem; white-space: nowrap; text-align: right; }
