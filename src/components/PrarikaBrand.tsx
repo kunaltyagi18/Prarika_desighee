@@ -30,7 +30,7 @@ function BrandLettering({ eager = false }: { eager?: boolean }) {
 export function Brand({ navbar = false }: { navbar?: boolean }) {
   if (navbar) {
     return (
-      <a className="brand navbar-brand" id={navbarBrandId} href="#home" aria-label={`${brandName} home`}>
+      <a className="brand" id={navbarBrandId} href="#home" aria-label={`${brandName} home`}>
         <span className="navbar-brand-lockup" data-brand-piece="wordmark">
           <span className="navbar-brand-crest" aria-hidden="true">
             <Image src={emblem} alt="" width={352} height={352} loading="eager" unoptimized />

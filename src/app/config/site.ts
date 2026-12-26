@@ -2,7 +2,7 @@ const brand = "Prarika";
 
 export const siteConfig = {
   brand,
-  wordmark: "/brand/prarika-wordmark.webp",
+  wordmark: "/brand/prarika-wordmark-transparent.webp",
   businessPhone: "9717860620",
   contactNumbers: [
     { label: "Main orders line", phone: "9717860620" },

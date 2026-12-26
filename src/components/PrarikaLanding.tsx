@@ -32,7 +32,7 @@ const products = [
     name: "Traditional Bilona Ghee",
     description: "The family favourite",
     image: "/images/prarika-ghee-1kg.webp",
-    price: "₹1,500",
+    price: "₹1,200",
   },
   {
     id: "two-kg",
@@ -46,13 +46,13 @@ const products = [
     id: "sample-pack",
     quantity: "500 G",
     name: "Sample Pack",
-    description: "Ask us for today’s availability",
+    description: "A smaller jar to try",
     image: "/images/prarika-ghee-500g.webp",
-    price: null,
+    price: "₹500",
   },
 ] as const;
 
-const sampleMessage = `Namaste ${siteConfig.brand}, I would like to order a 500 G sample pack. Please share the current sample price and delivery details.`;
+const sampleMessage = `Namaste ${siteConfig.brand}, I would like to order a 500 G sample pack at ${products[2].price}. Please share the delivery details.`;
 const offerMessage = `Namaste ${siteConfig.brand}, I would like to claim the 5 KG Ghee special offer: 5 KG + 500 G FREE at ₹7,500.`;
 const contactMessage = `Namaste ${siteConfig.brand}, I would like to know more about your Traditional Bilona Ghee.`;
 
@@ -79,8 +79,8 @@ const aboutPhotos = [
 
 const benefitPhotos = [
   { src: "/images/prarika-ghee-1kg.webp", alt: "Prarika Desi Ghee jar with a linen-covered lid", position: "57% center" },
-  { src: "/images/prarika-ghee-at-the-table.webp", alt: "Rotis, dal and sweets served together", position: "74% center" },
-  { src: "/images/bilona-ghee-benefits.png", alt: "A wooden spoonful of golden Bilona ghee resting in a brass bowl", position: "60% center" },
+  { src: "/images/prarika-benefits-thali.webp", alt: "Rotis with melted ghee, dal, rice and laddoos on a brass thali" },
+  { src: "/images/prarika-benefits-ghee-bowl.webp", alt: "A wooden spoonful of golden Bilona ghee resting in a brass bowl" },
 ] as const;
 
 const navItems = [
@@ -98,6 +98,7 @@ const chatOptions = [
     `Enquire about ${quantity} Ghee`,
     `Namaste ${siteConfig.brand}, I would like to enquire about the ${quantity} ${name} at ${price}.`,
   ] as const),
+  ["Order the 500 G Sample Pack", sampleMessage],
   ["Claim 5 KG Special Offer", offerMessage],
   ["General Enquiry", siteConfig.whatsappMessage],
 ] as const;
@@ -287,12 +288,13 @@ function Highlights() {
 
 function ProductCard({ product }: { product: typeof products[number] }) {
   const { id, quantity, name, description, image, price } = product;
-  const href = price ? "#contact" : whatsappUrl(siteConfig.contactNumbers[0].phone, sampleMessage);
+  const isSample = id === "sample-pack";
+  const href = isSample ? whatsappUrl(siteConfig.contactNumbers[0].phone, sampleMessage) : "#contact";
 
   return (
     <article className="product-card" id={id} data-reveal>
-      <a className="product-photo photo" href={href} target={price ? undefined : "_blank"}
-        rel={price ? undefined : "noreferrer"} aria-label={`Enquire about ${quantity} ${name}`}>
+      <a className="product-photo photo" href={href} target={isSample ? "_blank" : undefined}
+        rel={isSample ? "noreferrer" : undefined} aria-label={`Enquire about ${quantity} ${name}`}>
         <Image src={image} alt={`Prarika Desi Ghee ${quantity} jar`} fill
           sizes={id === "sample-pack"
             ? "(max-width: 560px) 37vw, (max-width: 1320px) 30vw, 384px"
@@ -304,9 +306,9 @@ function ProductCard({ product }: { product: typeof products[number] }) {
         <h3>{name}</h3>
         <p>{description}</p>
         <div className="product-actions">
-          {price && <strong>{price}</strong>}
-          <a className="text-link" href={href} target={price ? undefined : "_blank"}
-            rel={price ? undefined : "noreferrer"} aria-label={`Enquire now about ${quantity} ${name}`}>
+          <strong>{price}</strong>
+          <a className="text-link" href={href} target={isSample ? "_blank" : undefined}
+            rel={isSample ? "noreferrer" : undefined} aria-label={`Enquire now about ${quantity} ${name}`}>
             Enquire now <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
@@ -332,70 +334,39 @@ function ContactNumberCard({ phone, label }: { phone: string; label: string }) {
 
 export default function PrarikaLanding() {
   const page = useRef<HTMLDivElement>(null);
-  const hero = useRef<HTMLElement>(null);
-  const scene = useRef<HTMLDivElement>(null);
-
   useEffect(() => {
-    const stage = hero.current;
-    const frame = scene.current;
-    if (!stage || !frame) return;
-
+    const landing = page.current;
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let pending = 0;
-
-    function remaining(progress: number, start: number, end: number) {
-      const t = Math.min(1, Math.max(0, (progress - start) / (end - start)));
-      return 1 - t * t * (3 - 2 * t);
-    }
-
-    function update() {
-      pending = 0;
-      if (!stage || !frame) return;
-      const distance = Math.max(1, stage.offsetHeight - frame.offsetHeight);
-      const progress = motion.matches ? 0 : Math.min(1, Math.max(0, -stage.getBoundingClientRect().top / distance));
-      stage.style.setProperty("--hero-progress", progress.toFixed(3));
-      stage.style.setProperty("--jar-drop", motion.matches ? "0" : remaining(progress, 0, .68).toFixed(3));
-      stage.style.setProperty("--spoon-drop", motion.matches ? "0" : remaining(progress, .21, .92).toFixed(3));
-    }
-
-    function schedule() {
-      if (!pending) pending = window.requestAnimationFrame(update);
-    }
-
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    motion.addEventListener("change", schedule);
-    return () => {
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      motion.removeEventListener("change", schedule);
-      window.cancelAnimationFrame(pending);
-    };
-  }, []);
-
-  useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!page.current || motion.matches || !("IntersectionObserver" in window)) return;
+    if (!landing || motion.matches || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (isIntersecting) {
-          target.setAttribute("data-reveal-state", "visible");
-          observer.unobserve(target);
-        }
+      for (const { target, intersectionRatio } of entries) {
+        if (intersectionRatio < .18) continue;
+        if (target.hasAttribute("data-reveal-state")) target.setAttribute("data-reveal-state", "visible");
+        if (target.classList.contains("photo") && !motion.matches) target.setAttribute("data-photo-shine", "");
+        observer.unobserve(target);
       }
-    }, { rootMargin: "0px 0px -28px 0px", threshold: 0.09 });
+    }, { threshold: .18 });
 
-    for (const item of page.current.querySelectorAll("[data-reveal]")) {
+    for (const item of landing.querySelectorAll("[data-reveal], .photo")) {
       // Keep the initial viewport visible even when hydration is late.
-      if (item.getBoundingClientRect().top >= window.innerHeight) {
+      if (item.hasAttribute("data-reveal") && item.getBoundingClientRect().top >= window.innerHeight) {
         item.setAttribute("data-reveal-state", "pending");
-        observer.observe(item);
+      }
+      if (item.hasAttribute("data-reveal-state") || item.classList.contains("photo")) observer.observe(item);
+    }
+
+    function clearShine(event: AnimationEvent) {
+      if (event.animationName === "photo-shine" && event.target instanceof Element) {
+        event.target.removeAttribute("data-photo-shine");
       }
     }
 
-    return () => observer.disconnect();
+    landing.addEventListener("animationend", clearShine);
+    return () => {
+      observer.disconnect();
+      landing.removeEventListener("animationend", clearShine);
+    };
   }, []);
 
   return (
@@ -404,8 +375,8 @@ export default function PrarikaLanding() {
       <a className="skip-link" href="#main-content">Skip to content</a>
 
       <main id="main-content" tabIndex={-1}>
-        <section className="hero" aria-labelledby="hero-heading" ref={hero}>
-          <div className="hero-scene" ref={scene}>
+        <section className="hero" aria-labelledby="hero-heading">
+          <div className="hero-scene">
             <div className="hero-visual">
               <div className="hero-plane">
                 <Image src="/images/hero-kitchen.webp" alt="" fill
@@ -451,8 +422,8 @@ export default function PrarikaLanding() {
             <div className="about-copy">
               <div data-reveal><Eyebrow>Our story</Eyebrow></div>
               <SectionTitle id="about-title" accent="before the jar.">Goodness begins long before the jar.</SectionTitle>
-              <p className="section-description" data-reveal>With green pastures, fresh milk and the wisdom of generations. At Prarika, we bring the unhurried art of ghee-making back to the modern Indian home.</p>
-              <div className="story-points" data-reveal>
+              <p className="section-description" data-reveal data-reveal-from="right">With green pastures, fresh milk and the wisdom of generations. At Prarika, we bring the unhurried art of ghee-making back to the modern Indian home.</p>
+              <div className="story-points" data-reveal data-reveal-from="right">
                 <div><Sprout size={25} strokeWidth={1.6} aria-hidden="true" /><div><h3>It starts with fresh milk</h3><p>Milk is left to set into rich curd, ready for traditional Bilona churning.</p></div></div>
                 <div><Droplet size={25} strokeWidth={1.6} aria-hidden="true" /><div><h3>Slowly churned, gently simmered</h3><p>Curd is churned into makhan, then warmed over a gentle flame until it becomes aromatic golden ghee.</p></div></div>
               </div>
@@ -523,7 +494,7 @@ export default function PrarikaLanding() {
             <div>
               <div data-reveal><Eyebrow>A spoonful of home</Eyebrow></div>
               <SectionTitle id="lifestyle-title" accent="like home.">Every meal, a little more like home.</SectionTitle>
-              <p className="section-description" data-reveal>On warm rotis, in a comforting dal or through sweets made for celebrations.</p>
+              <p className="section-description" data-reveal data-reveal-from="left">On warm rotis, in a comforting dal or through sweets made for celebrations.</p>
               <a className="button button-light" href="#products" data-reveal>Explore our ghee <ArrowRight size={17} aria-hidden="true" /></a>
             </div>
           </div>
@@ -535,15 +506,15 @@ export default function PrarikaLanding() {
               <div className="offer-copy">
                 <div data-reveal><Eyebrow>The family offer</Eyebrow></div>
                 <SectionTitle id="offer-title" accent="500 G FREE">5 KG + 500 G FREE</SectionTitle>
-                <p className="section-description" data-reveal>Bring home a little extra golden goodness.</p>
+                <p className="section-description" data-reveal data-reveal-from="left">Bring home a little extra golden goodness.</p>
                 <dl className="offer-details" data-reveal>
                   <div><dt>Offer price</dt><dd>₹7,500</dd></div>
                   <div><dt>Total quantity</dt><dd>5.5 KG</dd></div>
-                  <div><dt>Extra value</dt><dd>₹750</dd></div>
+                  <div><dt>Extra value</dt><dd>{products[2].price}</dd></div>
                 </dl>
                 <div data-reveal><WhatsAppButton message={offerMessage}>Ask about the offer</WhatsAppButton></div>
               </div>
-              <div className="offer-photo photo" data-reveal="media">
+              <div className="offer-photo photo" data-reveal="media" data-reveal-from="right">
                 <Image src="/images/prarika-ghee-family-offer.webp" alt="Prarika Desi Ghee jar from the 5 kg family offer" fill
                   sizes="(max-width: 780px) 90vw, 48vw" />
               </div>
@@ -556,7 +527,7 @@ export default function PrarikaLanding() {
             <div className="contact-copy">
               <div data-reveal><Eyebrow>Get in touch</Eyebrow></div>
               <SectionTitle id="contact-title" accent="a conversation.">Good food starts with a conversation.</SectionTitle>
-              <p className="section-description" data-reveal>Ask us about our jars, availability and delivery, or place your order directly on WhatsApp.</p>
+              <p className="section-description" data-reveal data-reveal-from="left">Ask us about our jars, availability and delivery, or place your order directly on WhatsApp.</p>
               <div className="contact-location" data-reveal>
                 <span className="icon-tile"><MapPin size={21} aria-hidden="true" /></span>
                 <div><h3>Visit us</h3><address>{siteConfig.location.address}</address></div>
@@ -586,7 +557,7 @@ export default function PrarikaLanding() {
       </main>
 
       <footer className="site-footer">
-        <div className="shell footer-brand" data-reveal><Brand /><p>Pure tradition. Golden goodness.</p></div>
+        <div className="shell footer-brand"><Brand /><p>Pure tradition. Golden goodness.</p></div>
         <div className="shell footer-inner stagger">
           <div data-reveal>
             <h2>Explore</h2>
