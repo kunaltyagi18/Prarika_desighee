@@ -40,7 +40,7 @@ const products = [
     name: "Traditional Bilona Ghee",
     description: "Perfect for larger families",
     image: "/images/prarika-ghee-2kg.webp",
-    price: "₹3,000",
+    price: "₹2,500",
   },
   {
     id: "sample-pack",
