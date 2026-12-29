@@ -53,7 +53,8 @@ const products = [
 ] as const;
 
 const sampleMessage = `Namaste ${siteConfig.brand}, I would like to order a 500 G sample pack at ${products[2].price}. Please share the delivery details.`;
-const offerMessage = `Namaste ${siteConfig.brand}, I would like to claim the 5 KG Ghee special offer: 5 KG + 500 G FREE at ₹7,500.`;
+const offerPrice = "₹6,200";
+const offerMessage = `Namaste ${siteConfig.brand}, I would like to claim the 5 KG Ghee special offer: 5 KG + 500 G FREE at ${offerPrice}.`;
 const contactMessage = `Namaste ${siteConfig.brand}, I would like to know more about your Traditional Bilona Ghee.`;
 
 const processSteps = [
@@ -508,7 +509,7 @@ export default function PrarikaLanding() {
                 <SectionTitle id="offer-title" accent="500 G FREE">5 KG + 500 G FREE</SectionTitle>
                 <p className="section-description" data-reveal data-reveal-from="left">Bring home a little extra golden goodness.</p>
                 <dl className="offer-details" data-reveal>
-                  <div><dt>Offer price</dt><dd>₹7,500</dd></div>
+                  <div><dt>Offer price</dt><dd>{offerPrice}</dd></div>
                   <div><dt>Total quantity</dt><dd>5.5 KG</dd></div>
                   <div><dt>Extra value</dt><dd>{products[2].price}</dd></div>
                 </dl>
